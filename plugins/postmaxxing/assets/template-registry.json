@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "formats": [
+    {
+      "id": "choice-pressure",
+      "name": "Choice Pressure",
+      "meaning": "A person is forced to choose between two revealing options.",
+      "slots": [
+        {"id": "option_a", "label": "OPTION A", "maxWords": 10},
+        {"id": "option_b", "label": "OPTION B", "maxWords": 10},
+        {"id": "chooser", "label": "WHO IS CHOOSING", "maxWords": 8}
+      ]
+    },
+    {
+      "id": "reject-upgrade",
+      "name": "Reject / Upgrade",
+      "meaning": "Reject the sensible option and embrace the revealing preference.",
+      "slots": [
+        {"id": "rejected", "label": "REJECTED", "maxWords": 12},
+        {"id": "preferred", "label": "PREFERRED", "maxWords": 12}
+      ]
+    },
+    {
+      "id": "plan-backfire",
+      "name": "Plan Backfire",
+      "meaning": "A confident plan exposes its flaw in the final beat.",
+      "slots": [
+        {"id": "step_1", "label": "STEP 1", "maxWords": 10},
+        {"id": "step_2", "label": "STEP 2", "maxWords": 10},
+        {"id": "consequence", "label": "CONSEQUENCE", "maxWords": 12}
+      ]
+    },
+    {
+      "id": "unequal-trade",
+      "name": "Unequal Trade",
+      "meaning": "Frame a hilariously lopsided exchange.",
+      "slots": [
+        {"id": "you_receive", "label": "YOU RECEIVE", "maxWords": 10},
+        {"id": "i_receive", "label": "I RECEIVE", "maxWords": 10},
+        {"id": "offerer", "label": "OFFERED BY", "maxWords": 6}
+      ]
+    },
+    {
+      "id": "escalation-grid",
+      "name": "Escalation Grid",
+      "meaning": "Four approaches climb from normal to catastrophically enlightened.",
+      "slots": [
+        {"id": "level_1", "label": "LEVEL 1", "maxWords": 8},
+        {"id": "level_2", "label": "LEVEL 2", "maxWords": 8},
+        {"id": "level_3", "label": "LEVEL 3", "maxWords": 8},
+        {"id": "level_4", "label": "LEVEL 4", "maxWords": 10}
+      ]
+    },
+    {
+      "id": "argument-deadpan",
+      "name": "Argument / Deadpan",
+      "meaning": "An emotional accusation collides with a blunt response.",
+      "slots": [
+        {"id": "accusation", "label": "ACCUSATION", "maxWords": 12},
+        {"id": "response", "label": "RESPONSE", "maxWords": 12}
+      ]
+    },
+    {
+      "id": "calm-chaos",
+      "name": "Calm Chaos",
+      "meaning": "A calm observer is suspiciously responsible for the mess.",
+      "slots": [
+        {"id": "chaos", "label": "THE CHAOS", "maxWords": 12},
+        {"id": "culprit", "label": "THE CALM CULPRIT", "maxWords": 10}
+      ]
+    },
+    {
+      "id": "false-solution",
+      "name": "False Solution",
+      "meaning": "A knowingly flawed solution is presented as airtight logic.",
+      "slots": [
+        {"id": "problem", "label": "THE PROBLEM", "maxWords": 12},
+        {"id": "logic", "label": "FLAWED LOGIC", "maxWords": 14}
+      ]
+    }
+  ]
+}

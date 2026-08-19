@@ -1,0 +1,39 @@
+{
+  "name": "postmaxxing",
+  "version": "0.1.0",
+  "description": "Turn one topic into five finished, editable meme concepts and original SVG assets.",
+  "author": {
+    "name": "Built by Magnus LLC"
+  },
+  "keywords": [
+    "memes",
+    "social-content",
+    "svg",
+    "creative-tools"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "POSTMAXXING",
+    "shortDescription": "One topic in. Five editable memes out.",
+    "longDescription": "POSTMAXXING gives Codex a private, key-free meme workflow that develops five distinct jokes, maps them to original semantic formats, validates the batch, and can render editable SVG assets.",
+    "developerName": "Built by Magnus LLC",
+    "category": "Productivity",
+    "capabilities": [
+      "Generate five structurally distinct memes",
+      "Render original editable SVG meme cards",
+      "Validate meme batches without an external API",
+      "Research fresh source material on request"
+    ],
+    "defaultPrompt": [
+      "Turn this topic into five finished editable memes.",
+      "Make five memes about this exact situation.",
+      "Research this trend, then make five sourced memes."
+    ],
+    "brandColor": "#153B9F",
+    "composerIcon": "./assets/icon-192.png",
+    "logo": "./assets/icon-512.png",
+    "screenshots": [
+      "./assets/teaser.png"
+    ]
+  }
+}

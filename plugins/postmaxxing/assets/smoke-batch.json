@@ -1,0 +1,66 @@
+{
+  "project": "POSTMAXXING",
+  "topic": "open sourcing a meme app",
+  "memes": [
+    {
+      "id": "m01",
+      "format_id": "choice-pressure",
+      "title": "Installation Support",
+      "mechanism": "recognizable self-own",
+      "slots": {
+        "option_a": "Read the README",
+        "option_b": "Open an issue titled broken",
+        "chooser": "Me after skipping installation"
+      },
+      "caption": ""
+    },
+    {
+      "id": "m02",
+      "format_id": "escalation-grid",
+      "title": "Open Source Roadmap",
+      "mechanism": "escalation",
+      "slots": {
+        "level_1": "Publish the code",
+        "level_2": "Write documentation",
+        "level_3": "Accept pull requests",
+        "level_4": "Debug someone’s haunted Windows fork"
+      },
+      "caption": ""
+    },
+    {
+      "id": "m03",
+      "format_id": "plan-backfire",
+      "title": "Community Launch",
+      "mechanism": "reversal",
+      "slots": {
+        "step_1": "Open source the meme app",
+        "step_2": "Wait for helpful contributors",
+        "consequence": "First pull request removes every joke"
+      },
+      "caption": ""
+    },
+    {
+      "id": "m04",
+      "format_id": "argument-deadpan",
+      "title": "Definitely Not Marketing",
+      "mechanism": "hypocrisy or denial",
+      "slots": {
+        "accusation": "You open sourced this for free attention",
+        "response": "No, the GitHub stars are purely educational"
+      },
+      "caption": ""
+    },
+    {
+      "id": "m05",
+      "format_id": "unequal-trade",
+      "title": "Maintainer Benefits",
+      "mechanism": "absurdly specific consequence",
+      "slots": {
+        "you_receive": "A free meme workstation",
+        "i_receive": "Sunday bug reports from twelve time zones",
+        "offerer": "The maintainer"
+      },
+      "caption": ""
+    }
+  ]
+}
