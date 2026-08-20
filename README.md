@@ -1,19 +1,25 @@
 # POSTMAXXING
 
-**One topic in. Five editable memes out.**
+**One topic in. Five finished editable memes out.**
 
-POSTMAXXING is a Codex plugin for turning a topic, observation, or exact scenario into five finished meme concepts with different joke structures. It can also render five original, editable SVG cards without asking for a POSTMAXXING API key.
+POSTMAXXING is a Codex plugin with its own meme scout and visual workstation. Codex can find current, source-backed topic opportunities for your brand and niche, write five distinct jokes against five current meme templates, then open the finished batch for direct text editing, template swaps, and PNG export.
 
-This repository contains the public POSTMAXXING Codex plugin and its Built by Magnus marketplace entry.
+There isn't a separate public Mac or iPhone app. The editor lives inside Codex.
 
-## What makes it different
+## What it does
 
-- Exactly five complete memes, not an idea dump
-- Five different formats and comedy mechanisms
-- Original SVG layouts that stay editable
-- No POSTMAXXING account, credits, or subscription
-- No bundled third-party meme-template images
-- Fresh web research only when you explicitly ask for current or trending material
+- Pulls the current popular meme-template catalog from Imgflip
+- Scouts fresh, source-backed topics for a brand and niche
+- Turns Codex into a recurring Jester-style meme scout when you put the workflow on a Codex schedule
+- Makes exactly five complete memes, not an idea dump
+- Uses five different templates and comedy mechanisms
+- Opens a Windows 3.1-inspired editor directly inside Codex
+- Lets you edit, move, resize, rotate, and delete every text layer
+- Swaps backgrounds without leaving the workstation
+- Exports one meme or all five as PNG files
+- Requires no POSTMAXXING account, credits, or API key
+
+Template images load from Imgflip at runtime. They aren't bundled with this repository or claimed as Built by Magnus artwork.
 
 ## Install in Codex
 
@@ -24,28 +30,36 @@ codex plugin marketplace add d5dtgpt59z-cell/postmaxxing --ref main
 codex plugin add postmaxxing@built-by-magnus
 ```
 
-Then start a new Codex task and try:
+Start a new Codex task and try:
 
 ```text
-Use POSTMAXXING to turn "group chats planning dinner" into five finished editable memes.
+Use POSTMAXXING to turn “group chats planning dinner” into five finished editable memes.
 ```
 
-To render files, ask:
+Or scout before you generate:
 
 ```text
-Use POSTMAXXING to make five memes about scope creep and render the editable SVGs.
+Use POSTMAXXING to find fresh meme topics for my barbershop and local men's grooming audience. Load them into the topic inbox.
 ```
 
 ## Repository map
 
 - `plugins/postmaxxing/` — the installable Codex plugin
-- `.agents/plugins/marketplace.json` — the repo marketplace entry
+- `plugins/postmaxxing/mcp/` — the MCP server and embedded workstation UI
+- `.agents/plugins/marketplace.json` — the public Built by Magnus marketplace entry
 - `PRIVACY.md` — plain-language data behavior
 - `SECURITY.md` — safe vulnerability reporting
-- `LICENSE` — MIT license
 
-## Product line
+## Development
 
-The free Codex plugin is the public wedge. A separate native Mac and iPhone workstation can remain a one-time purchase for people who want the full visual editor, local project vault, and direct manipulation workflow. The plugin does not claim that unreleased desktop product is available.
+```bash
+cd plugins/postmaxxing/mcp
+npm install
+npm test
+npm run check
+npm run build
+```
+
+The built `server.bundle.mjs` is committed so an installed plugin can start without running an npm install.
 
 Built by Magnus LLC.

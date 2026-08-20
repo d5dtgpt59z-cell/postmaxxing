@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>POSTMAXXING.EXE</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #05133f;
+      --blue: #153b9f;
+      --blue-hi: #2a62db;
+      --cream: #fff7d6;
+      --gray: #c8c6b9;
+      --gray-hi: #f5f3e7;
+      --gray-lo: #626056;
+      --ink: #080808;
+      --green: #8bff8b;
+      --red: #d9273e;
+      --yellow: #ffd83d;
+      font-family: "Chicago", "Geneva", "MS Sans Serif", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; min-height: 100%; background: var(--navy); color: var(--ink); }
+    body { padding: 10px; background-image: radial-gradient(#25477e 0.7px, transparent 0.7px); background-size: 4px 4px; }
+
+    button, input, select, textarea { font: inherit; }
+
+    .window {
+      min-height: calc(100vh - 20px);
+      border: 3px outset var(--gray-hi);
+      background: var(--gray);
+      box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    .titlebar {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 7px;
+      color: white;
+      background: linear-gradient(90deg, #081a62, var(--blue-hi));
+      font-weight: 900;
+      letter-spacing: 0.035em;
+    }
+
+    .titlebar img { width: 25px; height: 25px; image-rendering: pixelated; }
+    .titlebar strong { flex: 1; }
+    .win-button { width: 28px; height: 26px; padding: 0; border: 3px outset white; background: var(--gray); color: black; font-weight: 900; }
+
+    .menubar { display: flex; align-items: center; gap: 18px; padding: 7px 12px; border-bottom: 2px solid var(--gray-lo); background: var(--gray-hi); font-size: 13px; }
+    .menubar button { border: 0; padding: 0; background: transparent; text-decoration: underline; cursor: pointer; }
+    .source { margin-left: auto; color: #17347a; text-decoration: none !important; }
+
+    .statusbar { display: flex; gap: 6px; padding: 6px; border-top: 2px solid var(--gray-lo); }
+    .status-cell { padding: 5px 8px; border: 2px inset white; background: #dddcd1; font-size: 12px; }
+    .status-cell:first-child { flex: 1; }
+    .live { color: #087e2e; font-weight: 900; }
+    .fallback { color: #8a4d00; font-weight: 900; }
+
+    .empty {
+      min-height: 610px;
+      display: grid;
+      place-items: center;
+      padding: 40px 20px;
+      background: var(--navy);
+      color: var(--cream);
+    }
+
+    .empty-panel { width: min(720px, 100%); padding: 32px; border: 5px double var(--cream); background: #0c2671; box-shadow: 16px 16px 0 #02091e; }
+    .wordmark { margin: 0; font: 900 clamp(46px, 10vw, 94px)/0.86 Impact, Haettenschweiler, sans-serif; letter-spacing: -0.04em; text-transform: uppercase; }
+    .tagline { margin: 15px 0 28px; color: var(--green); font-weight: 900; letter-spacing: 0.07em; }
+    .topic-label { display: block; margin-bottom: 7px; font-weight: 900; }
+    .topic-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .topic-row input { min-width: 0; padding: 14px; border: 4px inset white; background: white; font-size: 17px; }
+    .scout-row { display: grid; grid-template-columns: .72fr 1fr auto; gap: 8px; margin-top: 10px; }
+    .scout-row input { min-width: 0; padding: 11px; border: 4px inset white; background: white; }
+    .topic-inbox { margin-top: 24px; padding-top: 18px; border-top: 3px double var(--cream); }
+    .topic-inbox h2 { margin: 0; font-size: 22px; }
+    .topic-inbox > p { margin: 7px 0 14px; color: var(--green); font-size: 12px; }
+    .topic-ideas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .topic-card { display: grid; gap: 7px; align-content: start; padding: 12px; border: 3px outset white; background: var(--gray-hi); color: var(--ink); }
+    .topic-card strong { color: var(--blue); }
+    .topic-card p { margin: 0; font-size: 12px; line-height: 1.4; }
+    .topic-card small { color: #555; line-height: 1.35; }
+    .topic-card a { color: #123fa8; font-size: 11px; }
+
+    .bevel {
+      border: 4px outset white;
+      padding: 11px 16px;
+      background: var(--gray);
+      color: var(--ink);
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: none;
+    }
+    .bevel:active { border-style: inset; }
+    .bevel.primary { background: var(--yellow); }
+    .bevel.danger { background: var(--red); color: white; }
+    .bevel.small { padding: 6px 9px; border-width: 3px; font-size: 12px; }
+
+    .workstation { display: grid; grid-template-columns: minmax(240px, 0.74fr) minmax(430px, 1.45fr) minmax(260px, 0.82fr); gap: 8px; padding: 8px; min-height: 680px; }
+    .pane { min-width: 0; border: 3px inset white; background: #b8b6aa; padding: 7px; }
+    .pane-title { margin: -7px -7px 7px; padding: 6px 8px; color: white; background: var(--blue); font-size: 12px; font-weight: 900; letter-spacing: 0.055em; }
+
+    .tray { display: grid; gap: 8px; align-content: start; max-height: 680px; overflow: auto; }
+    .tray-card { display: grid; grid-template-columns: 92px 1fr; gap: 8px; padding: 5px; border: 3px outset white; background: #d8d6ca; cursor: pointer; text-align: left; }
+    .tray-card.active { outline: 4px solid var(--yellow); background: white; }
+    .thumb { position: relative; width: 92px; overflow: hidden; background: #111; }
+    .thumb img { display: block; width: 100%; height: 78px; object-fit: cover; }
+    .tray-copy strong, .tray-copy span { display: block; }
+    .tray-copy strong { margin: 3px 0 6px; font-size: 12px; line-height: 1.15; }
+    .tray-copy span { color: #153b9f; font-size: 10px; text-transform: uppercase; }
+
+    .canvas-toolbar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 7px; }
+    .canvas-wrap { display: grid; place-items: center; min-height: 535px; padding: 14px; overflow: hidden; background: #262626; border: 4px inset #777; }
+    .stage { position: relative; width: min(100%, 680px); max-height: 600px; overflow: hidden; background: black; box-shadow: 0 0 0 2px white, 0 0 0 5px black; touch-action: none; user-select: none; }
+    .stage img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+    .meme-text {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      padding: 3px;
+      overflow: visible;
+      color: white;
+      font-family: Impact, Haettenschweiler, "Arial Black", sans-serif;
+      font-weight: 900;
+      line-height: 0.98;
+      text-align: center;
+      text-transform: uppercase;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      -webkit-text-stroke: 1.7px #000;
+      paint-order: stroke fill;
+      text-shadow: 2px 2px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+      cursor: move;
+    }
+    .meme-text.selected { outline: 2px dashed var(--yellow); background: rgba(21, 59, 159, 0.18); }
+    .handle { position: absolute; right: -8px; bottom: -8px; width: 16px; height: 16px; border: 2px solid black; background: white; cursor: nwse-resize; }
+    .canvas-help { margin: 8px 2px 0; color: #3a382f; font-size: 11px; text-align: center; }
+
+    .control-group { margin-bottom: 9px; padding: 8px; border: 3px inset white; background: #deddd4; }
+    .control-group > label, .control-title { display: block; margin-bottom: 5px; color: #122c75; font-size: 11px; font-weight: 900; text-transform: uppercase; }
+    .control-group input, .control-group select, .control-group textarea { width: 100%; border: 3px inset white; background: white; padding: 7px; }
+    .control-group textarea { min-height: 64px; resize: vertical; }
+    .control-group input[type="range"] { padding: 0; border: 0; }
+    .layer-row { margin-bottom: 7px; padding: 6px; border: 2px solid #7a786f; background: #f1f0e8; }
+    .layer-row.active { outline: 3px solid var(--blue-hi); }
+    .layer-actions { display: flex; gap: 5px; margin-top: 5px; }
+    .layer-actions button { flex: 1; }
+    .button-stack { display: grid; gap: 7px; }
+
+    .notice { margin-top: 15px; color: #dce5ff; font-size: 12px; line-height: 1.45; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 980px) {
+      .workstation { grid-template-columns: 220px 1fr; }
+      .controls-pane { grid-column: 1 / -1; }
+      .controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 0; }
+      .window { min-height: 100vh; border-width: 0; box-shadow: none; }
+      .workstation { display: block; }
+      .tray { grid-template-columns: repeat(5, minmax(120px, 1fr)); overflow-x: auto; padding-bottom: 8px; }
+      .tray-card { display: block; min-width: 120px; }
+      .thumb { width: 100%; }
+      .canvas-wrap { min-height: 370px; padding: 9px; }
+      .controls-grid { display: block; }
+      .topic-row { grid-template-columns: 1fr; }
+      .scout-row, .topic-ideas { grid-template-columns: 1fr; }
+      .menubar { gap: 10px; }
+      .source { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <section class="window">
+    <header class="titlebar">
+      <strong>POSTMAXXING.EXE — MEME WORKSTATION — BUILT BY MAGNUS</strong>
+      <button class="win-button" id="fullscreen" aria-label="Toggle fullscreen">□</button>
+    </header>
+    <nav class="menubar">
+      <button id="new-topic">New Topic</button>
+      <button id="fresh-inbox">Fresh Topic Inbox</button>
+      <button id="scan-formats">Scan Fresh Formats</button>
+      <button id="export-all">Export All 5</button>
+      <span class="source" id="source-label">TEMPLATE FEED WAITING</span>
+    </nav>
+
+    <main class="empty" id="empty-state">
+      <div class="empty-panel">
+        <h1 class="wordmark">Postmaxxing</h1>
+        <p class="tagline">ONE TOPIC IN. FIVE FINISHED EDITABLE MEMES OUT.</p>
+        <label class="topic-label" for="topic">WHAT ARE WE MEMEIFYING?</label>
+        <div class="topic-row">
+          <input id="topic" autocomplete="off" placeholder="e.g. scope creep on a two-day website fix">
+          <button class="bevel primary" id="make-memes">MAKE 5 MEMES</button>
+        </div>
+        <div class="scout-row">
+          <input id="brand" autocomplete="organization" placeholder="Brand">
+          <input id="niche" autocomplete="off" placeholder="Niche or audience">
+          <button class="bevel" id="scout-niche">SCOUT MY NICHE</button>
+        </div>
+        <p class="notice">POSTMAXXING uses current image-backed meme templates. Codex can also scout fresh, source-backed topics for your brand and niche before it makes the five memes.</p>
+        <section class="topic-inbox" id="topic-inbox" hidden>
+          <h2 id="topic-inbox-title">FRESH TOPIC INBOX</h2>
+          <p id="topic-inbox-subtitle"></p>
+          <div class="topic-ideas" id="topic-ideas"></div>
+        </section>
+      </div>
+    </main>
+
+    <main class="workstation" id="workstation" hidden>
+      <aside class="pane">
+        <h2 class="pane-title">MEME TRAY — 5 FINISHED</h2>
+        <div class="tray" id="tray"></div>
+      </aside>
+
+      <section class="pane">
+        <h2 class="pane-title" id="canvas-title">CANVAS</h2>
+        <div class="canvas-toolbar">
+          <button class="bevel small" id="add-text">ADD TEXT</button>
+          <button class="bevel small" id="export-selected">EXPORT PNG</button>
+          <button class="bevel small" id="copy-topic">COPY TOPIC</button>
+        </div>
+        <div class="canvas-wrap">
+          <div class="stage" id="stage"></div>
+        </div>
+        <p class="canvas-help">DRAG TEXT TO MOVE IT · DRAG THE WHITE CORNER TO RESIZE · EDIT EVERY LINE AT RIGHT</p>
+      </section>
+
+      <aside class="pane controls-pane">
+        <h2 class="pane-title">CONTROL DECK</h2>
+        <div class="controls-grid">
+          <div>
+            <div class="control-group">
+              <label for="template-select">Meme Template</label>
+              <select id="template-select"></select>
+            </div>
+            <div class="control-group">
+              <span class="control-title">Editable Text Layers</span>
+              <div id="layer-list"></div>
+            </div>
+          </div>
+          <div>
+            <div class="control-group">
+              <label for="font-size">Selected Text Size</label>
+              <input id="font-size" type="range" min="1.5" max="16" step="0.25">
+            </div>
+            <div class="control-group">
+              <label for="rotation">Selected Text Rotation</label>
+              <input id="rotation" type="range" min="-180" max="180" step="1">
+            </div>
+            <div class="control-group">
+              <label for="caption">Post Caption</label>
+              <textarea id="caption" placeholder="Optional second joke"></textarea>
+            </div>
+            <div class="button-stack">
+              <button class="bevel primary" id="save-edits">SAVE EDIT STATE</button>
+              <button class="bevel" id="rewrite-selected">ASK CODEX TO REWRITE</button>
+              <button class="bevel danger" id="remove-text">DELETE SELECTED TEXT</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="statusbar">
+      <span class="status-cell" id="status">HERMES READY // WAITING FOR TOPIC</span>
+      <span class="status-cell" id="template-status">TEMPLATES: --</span>
+    </footer>
+  </section>
+
+  <script type="module">
+    const $ = (selector) => document.querySelector(selector);
+    const emptyState = $("#empty-state");
+    const workstation = $("#workstation");
+    const topicInput = $("#topic");
+    const brandInput = $("#brand");
+    const nicheInput = $("#niche");
+    const topicInbox = $("#topic-inbox");
+    const topicIdeas = $("#topic-ideas");
+    const tray = $("#tray");
+    const stage = $("#stage");
+    const layerList = $("#layer-list");
+    const templateSelect = $("#template-select");
+    const fontSize = $("#font-size");
+    const rotation = $("#rotation");
+    const caption = $("#caption");
+    const status = $("#status");
+    const templateStatus = $("#template-status");
+    const sourceLabel = $("#source-label");
+
+    let model = { sessionId: null, topic: "", batch: null, templates: [], liveTemplates: false, templateSource: "", brand: "", niche: "", topicIdeas: [] };
+    let selectedMeme = 0;
+    let selectedLayer = 0;
+    let rpcId = 0;
+    let saveTimer = null;
+    const pendingRequests = new Map();
+
+    const rpcNotify = (method, params) => window.parent.postMessage({ jsonrpc: "2.0", method, params }, "*");
+    const rpcRequest = (method, params) => new Promise((resolve, reject) => {
+      const id = ++rpcId;
+      pendingRequests.set(id, { resolve, reject });
+      window.parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
+    });
+
+    async function initializeBridge() {
+      try {
+        await rpcRequest("ui/initialize", {
+          appInfo: { name: "postmaxxing-workstation", version: "0.2.0" },
+          appCapabilities: {},
+          protocolVersion: "2026-01-26",
+        });
+        rpcNotify("ui/notifications/initialized", {});
+      } catch (error) {
+        status.textContent = "LOCAL PREVIEW // MCP HOST BRIDGE UNAVAILABLE";
+      }
+    }
+
+    const bridgeReady = initializeBridge();
+
+    window.addEventListener("message", (event) => {
+      if (event.source !== window.parent) return;
+      const message = event.data;
+      if (!message || message.jsonrpc !== "2.0") return;
+      if (message.id !== undefined) {
+        const pending = pendingRequests.get(message.id);
+        if (!pending) return;
+        pendingRequests.delete(message.id);
+        if (message.error) pending.reject(message.error);
+        else pending.resolve(message.result);
+        return;
+      }
+      if (message.method === "ui/notifications/tool-result") {
+        receiveToolOutput(message.params?.structuredContent);
+      }
+    }, { passive: true });
+
+    function receiveToolOutput(output) {
+      if (!output || output.kind === "postmaxxing-save-receipt") return;
+      if (output.kind !== "postmaxxing-workstation") return;
+      model = {
+        sessionId: output.sessionId,
+        topic: output.topic || "",
+        batch: output.batch || null,
+        templates: output.templates || [],
+        liveTemplates: Boolean(output.liveTemplates),
+        templateSource: output.templateSource || "Template catalog",
+        brand: output.brand || "",
+        niche: output.niche || "",
+        topicIdeas: output.topicIdeas || [],
+      };
+      selectedMeme = 0;
+      selectedLayer = 0;
+      render();
+    }
+
+    function activeMeme() { return model.batch?.memes?.[selectedMeme] || null; }
+    function activeLayer() { return activeMeme()?.textLayers?.[selectedLayer] || null; }
+
+    function render() {
+      sourceLabel.textContent = model.templateSource ? model.templateSource.toUpperCase() : "TEMPLATE FEED WAITING";
+      templateStatus.textContent = `TEMPLATES: ${model.templates.length || "--"}`;
+      templateStatus.className = `status-cell ${model.liveTemplates ? "live" : "fallback"}`;
+      if (!model.batch) {
+        emptyState.hidden = false;
+        workstation.hidden = true;
+        topicInput.value = model.topic || topicInput.value;
+        brandInput.value = model.brand || brandInput.value;
+        nicheInput.value = model.niche || nicheInput.value;
+        renderTopicInbox();
+        status.textContent = model.topicIdeas.length
+          ? `FRESH TOPIC INBOX READY // ${model.brand.toUpperCase()} // ${model.topicIdeas.length} OPPORTUNITIES`
+          : model.sessionId
+          ? "LIVE TEMPLATE CATALOG READY // ENTER TOPIC OR SCOUT NICHE"
+          : "HERMES READY // WAITING FOR TOPIC";
+        return;
+      }
+      emptyState.hidden = true;
+      workstation.hidden = false;
+      renderTray();
+      renderStage();
+      renderControls();
+      status.textContent = `HERMES VAULT MEMEIFIED // ${model.batch.topic.toUpperCase()} // 5 MEMES`;
+    }
+
+    function renderTopicInbox() {
+      const ideas = model.topicIdeas || [];
+      topicInbox.hidden = ideas.length === 0;
+      if (!ideas.length) { topicIdeas.replaceChildren(); return; }
+      $("#topic-inbox-title").textContent = `FRESH TOPIC INBOX — ${model.brand.toUpperCase()}`;
+      $("#topic-inbox-subtitle").textContent = `${model.niche.toUpperCase()} // CURRENT SOURCE-BACKED OPPORTUNITIES`;
+      topicIdeas.replaceChildren(...ideas.map((idea) => {
+        const card = document.createElement("article");
+        card.className = "topic-card";
+        card.innerHTML = `<strong>${escapeHtml(idea.title)}</strong><p>${escapeHtml(idea.angle)}</p><small>${escapeHtml(idea.whyNow)}</small><a href="${escapeAttr(idea.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(idea.sourceTitle)}${idea.sourceDate ? ` // ${escapeHtml(idea.sourceDate)}` : ""} ↗</a><button class="bevel small primary" type="button">MEMEIFY THIS</button>`;
+        card.querySelector("button").addEventListener("click", () => sendTopic(idea.angle));
+        return card;
+      }));
+    }
+
+    function renderTray() {
+      tray.replaceChildren(...model.batch.memes.map((meme, index) => {
+        const button = document.createElement("button");
+        button.className = `tray-card${index === selectedMeme ? " active" : ""}`;
+        button.type = "button";
+        button.innerHTML = `<span class="thumb"><img crossorigin="anonymous" src="${escapeAttr(meme.template.url)}" alt=""></span><span class="tray-copy"><strong>${escapeHtml(meme.title)}</strong><span>${escapeHtml(meme.template.name)}</span><span>${escapeHtml(meme.mechanism)}</span></span>`;
+        button.addEventListener("click", () => { selectedMeme = index; selectedLayer = 0; render(); });
+        return button;
+      }));
+    }
+
+    function stageRatio(meme) {
+      const ratio = meme.template.width / meme.template.height;
+      const width = Math.min(680, stage.parentElement.clientWidth - 30);
+      const height = Math.min(590, width / ratio);
+      return { width: Math.round(height * ratio), height: Math.round(height) };
+    }
+
+    function renderStage() {
+      const meme = activeMeme();
+      if (!meme) return;
+      $("#canvas-title").textContent = `CANVAS — ${meme.title.toUpperCase()}`;
+      const size = stageRatio(meme);
+      stage.style.width = `${size.width}px`;
+      stage.style.height = `${size.height}px`;
+      stage.replaceChildren();
+      const image = new Image();
+      image.crossOrigin = "anonymous";
+      image.src = meme.template.url;
+      image.alt = meme.template.name;
+      stage.append(image);
+      meme.textLayers.forEach((layer, index) => {
+        const text = document.createElement("div");
+        text.className = `meme-text${index === selectedLayer ? " selected" : ""}`;
+        text.dataset.layer = String(index);
+        text.textContent = layer.text;
+        positionLayer(text, layer);
+        text.addEventListener("pointerdown", beginDrag);
+        if (index === selectedLayer) {
+          const handle = document.createElement("span");
+          handle.className = "handle";
+          handle.dataset.resize = "true";
+          handle.addEventListener("pointerdown", beginResize);
+          text.append(handle);
+        }
+        stage.append(text);
+      });
+    }
+
+    function positionLayer(element, layer) {
+      element.style.left = `${layer.x * 100}%`;
+      element.style.top = `${layer.y * 100}%`;
+      element.style.width = `${layer.width * 100}%`;
+      element.style.minHeight = `${layer.height * 100}%`;
+      element.style.fontSize = `${layer.fontSize * stage.clientWidth}px`;
+      element.style.transform = `rotate(${layer.rotation}deg)`;
+      element.style.textAlign = layer.align;
+    }
+
+    function renderControls() {
+      const meme = activeMeme();
+      const layer = activeLayer();
+      const options = model.templates.map((template) => `<option value="${escapeAttr(template.id)}"${template.id === meme.template.id ? " selected" : ""}>${escapeHtml(template.name)} (${template.box_count})</option>`).join("");
+      templateSelect.innerHTML = options;
+      layerList.replaceChildren(...meme.textLayers.map((item, index) => {
+        const wrap = document.createElement("div");
+        wrap.className = `layer-row${index === selectedLayer ? " active" : ""}`;
+        const input = document.createElement("textarea");
+        input.value = item.text;
+        input.setAttribute("aria-label", `Text layer ${index + 1}`);
+        input.addEventListener("focus", () => {
+          selectedLayer = index;
+          renderStage();
+          layerList.querySelectorAll(".layer-row").forEach((row, rowIndex) => row.classList.toggle("active", rowIndex === index));
+          fontSize.value = String(item.fontSize * 100);
+          rotation.value = String(item.rotation || 0);
+        });
+        input.addEventListener("input", () => { item.text = input.value; renderStage(); queueSave(); });
+        wrap.append(input);
+        return wrap;
+      }));
+      fontSize.value = String((layer?.fontSize || 0.05) * 100);
+      rotation.value = String(layer?.rotation || 0);
+      caption.value = meme.caption || "";
+    }
+
+    function beginDrag(event) {
+      if (event.target.dataset.resize) return;
+      const target = event.currentTarget;
+      const layerIndex = Number(target.dataset.layer);
+      selectedLayer = layerIndex;
+      const layer = activeMeme().textLayers[layerIndex];
+      const rect = stage.getBoundingClientRect();
+      const start = { x: event.clientX, y: event.clientY, layerX: layer.x, layerY: layer.y };
+      target.setPointerCapture(event.pointerId);
+      const move = (moveEvent) => {
+        layer.x = clamp(start.layerX + (moveEvent.clientX - start.x) / rect.width, -0.15, 1 - layer.width + 0.15);
+        layer.y = clamp(start.layerY + (moveEvent.clientY - start.y) / rect.height, -0.1, 1 - layer.height + 0.1);
+        positionLayer(target, layer);
+      };
+      const end = () => {
+        target.removeEventListener("pointermove", move);
+        target.removeEventListener("pointerup", end);
+        render();
+        queueSave();
+      };
+      target.addEventListener("pointermove", move);
+      target.addEventListener("pointerup", end);
+    }
+
+    function beginResize(event) {
+      event.stopPropagation();
+      const target = event.currentTarget;
+      const layer = activeLayer();
+      const rect = stage.getBoundingClientRect();
+      const start = { x: event.clientX, width: layer.width, size: layer.fontSize };
+      target.setPointerCapture(event.pointerId);
+      const move = (moveEvent) => {
+        const delta = (moveEvent.clientX - start.x) / rect.width;
+        layer.width = clamp(start.width + delta, 0.12, 1.2);
+        layer.fontSize = clamp(start.size + delta * 0.08, 0.015, 0.16);
+        renderStage();
+      };
+      const end = () => {
+        target.removeEventListener("pointermove", move);
+        target.removeEventListener("pointerup", end);
+        render();
+        queueSave();
+      };
+      target.addEventListener("pointermove", move);
+      target.addEventListener("pointerup", end);
+    }
+
+    function sendTopic(topic, extra = "") {
+      const clean = topic.trim();
+      if (!clean) { topicInput.focus(); return; }
+      status.textContent = "ASKING CODEX FOR FIVE FINISHED MEMES...";
+      rpcNotify("ui/message", {
+        role: "user",
+        content: [{ type: "text", text: `Use POSTMAXXING to make five finished editable memes about: ${clean}. Open the workstation, use five current image-backed templates, and load the finished batch.${extra}` }],
+      });
+    }
+
+    function scoutNiche() {
+      const brand = brandInput.value.trim();
+      const niche = nicheInput.value.trim();
+      if (!brand) { brandInput.focus(); status.textContent = "ADD YOUR BRAND NAME FIRST"; return; }
+      if (!niche) { nicheInput.focus(); status.textContent = "ADD YOUR NICHE OR AUDIENCE FIRST"; return; }
+      status.textContent = `SCOUTING CURRENT TOPICS // ${brand.toUpperCase()} // ${niche.toUpperCase()}`;
+      rpcNotify("ui/message", {
+        role: "user",
+        content: [{ type: "text", text: `Use POSTMAXXING to find current, fresh meme topic opportunities for ${brand}, in the ${niche} niche. Browse current source records, open a new POSTMAXXING session for this brand and niche, then load 5–8 source-backed opportunities into the fresh topic inbox. Don't make the memes until I choose a topic.` }],
+      });
+    }
+
+    async function saveNow() {
+      if (!model.sessionId || !model.batch) return;
+      model.batch.updatedAt = new Date().toISOString();
+      try {
+        await bridgeReady;
+        await rpcRequest("tools/call", { name: "postmaxxing_save_batch", arguments: { sessionId: model.sessionId, batch: model.batch } });
+        status.textContent = `EDIT STATE SAVED // ${model.batch.topic.toUpperCase()}`;
+      } catch (error) {
+        status.textContent = "EDIT STATE LOCAL // HOST SAVE UNAVAILABLE";
+      }
+    }
+
+    function queueSave() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveNow, 650);
+    }
+
+    function addText() {
+      const meme = activeMeme();
+      const index = meme.textLayers.length;
+      meme.textLayers.push({ id: `${meme.id}-text-${Date.now()}`, text: "NEW TEXT", x: 0.1, y: 0.42, width: 0.8, height: 0.14, fontSize: 0.055, rotation: 0, align: "center" });
+      selectedLayer = index;
+      render();
+      queueSave();
+    }
+
+    function removeText() {
+      const meme = activeMeme();
+      if (!meme || meme.textLayers.length <= 1) return;
+      meme.textLayers.splice(selectedLayer, 1);
+      selectedLayer = Math.max(0, selectedLayer - 1);
+      render();
+      queueSave();
+    }
+
+    function swapTemplate(templateId) {
+      const template = model.templates.find((item) => item.id === templateId);
+      if (!template) return;
+      activeMeme().template = structuredClone(template);
+      render();
+      queueSave();
+    }
+
+    async function exportPng(meme) {
+      status.textContent = `RENDERING PNG // ${meme.title.toUpperCase()}`;
+      const image = await loadImage(meme.template.url);
+      const max = 1080;
+      const scale = Math.min(max / image.naturalWidth, max / image.naturalHeight, 1);
+      const width = Math.max(1, Math.round(image.naturalWidth * scale));
+      const height = Math.max(1, Math.round(image.naturalHeight * scale));
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext("2d");
+      context.drawImage(image, 0, 0, width, height);
+      for (const layer of meme.textLayers) drawLayer(context, layer, width, height);
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+      if (!blob) throw new Error("PNG render failed");
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${slug(model.batch.topic)}-${slug(meme.title)}.png`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      status.textContent = `PNG EXPORTED // ${meme.title.toUpperCase()}`;
+    }
+
+    function drawLayer(context, layer, width, height) {
+      const x = layer.x * width;
+      const y = layer.y * height;
+      const boxWidth = layer.width * width;
+      const boxHeight = layer.height * height;
+      let size = Math.max(18, layer.fontSize * width);
+      context.save();
+      context.translate(x + boxWidth / 2, y + boxHeight / 2);
+      context.rotate(layer.rotation * Math.PI / 180);
+      context.font = `900 ${size}px Impact, Arial Black, sans-serif`;
+      context.textAlign = layer.align;
+      context.textBaseline = "middle";
+      context.lineJoin = "round";
+      context.strokeStyle = "black";
+      context.fillStyle = "white";
+      context.lineWidth = Math.max(4, size * 0.105);
+      const lines = wrapText(context, layer.text.toUpperCase(), boxWidth * 0.94);
+      while (lines.length * size * 1.02 > boxHeight * 1.25 && size > 16) {
+        size *= 0.92;
+        context.font = `900 ${size}px Impact, Arial Black, sans-serif`;
+        lines.splice(0, lines.length, ...wrapText(context, layer.text.toUpperCase(), boxWidth * 0.94));
+      }
+      const start = -((lines.length - 1) * size * 1.02) / 2;
+      const drawX = layer.align === "left" ? -boxWidth / 2 : layer.align === "right" ? boxWidth / 2 : 0;
+      lines.forEach((line, index) => {
+        const drawY = start + index * size * 1.02;
+        context.strokeText(line, drawX, drawY, boxWidth);
+        context.fillText(line, drawX, drawY, boxWidth);
+      });
+      context.restore();
+    }
+
+    function wrapText(context, text, maxWidth) {
+      const words = text.split(/\s+/).filter(Boolean);
+      const lines = [];
+      let line = "";
+      for (const word of words) {
+        const next = line ? `${line} ${word}` : word;
+        if (line && context.measureText(next).width > maxWidth) { lines.push(line); line = word; }
+        else line = next;
+      }
+      if (line) lines.push(line);
+      return lines.length ? lines : [""];
+    }
+
+    function loadImage(url) {
+      return new Promise((resolve, reject) => {
+        const image = new Image();
+        image.crossOrigin = "anonymous";
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error("Template image failed to load"));
+        image.src = url;
+      });
+    }
+
+    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+    const slug = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 64) || "meme";
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+    const escapeAttr = escapeHtml;
+
+    $("#make-memes").addEventListener("click", () => sendTopic(topicInput.value));
+    $("#scout-niche").addEventListener("click", scoutNiche);
+    topicInput.addEventListener("keydown", (event) => { if (event.key === "Enter") sendTopic(topicInput.value); });
+    $("#new-topic").addEventListener("click", () => { model.batch = null; model.topic = ""; render(); topicInput.focus(); });
+    $("#fresh-inbox").addEventListener("click", () => {
+      model.batch = null;
+      render();
+      if (!model.topicIdeas.length) brandInput.focus();
+    });
+    $("#scan-formats").addEventListener("click", () => {
+      const topic = model.batch?.topic || topicInput.value;
+      sendTopic(topic, " Refresh the template catalog before choosing formats.");
+    });
+    $("#rewrite-selected").addEventListener("click", () => {
+      const meme = activeMeme();
+      if (!meme) return;
+      rpcNotify("ui/message", { role: "user", content: [{ type: "text", text: `Rewrite only “${meme.title}” in the current POSTMAXXING batch. Keep the topic and ${meme.template.name} template, make the joke sharper, then reload all five memes without changing the other four.` }] });
+    });
+    $("#add-text").addEventListener("click", addText);
+    $("#remove-text").addEventListener("click", removeText);
+    $("#save-edits").addEventListener("click", saveNow);
+    templateSelect.addEventListener("change", () => swapTemplate(templateSelect.value));
+    fontSize.addEventListener("input", () => { if (activeLayer()) activeLayer().fontSize = Number(fontSize.value) / 100; renderStage(); queueSave(); });
+    rotation.addEventListener("input", () => { if (activeLayer()) activeLayer().rotation = Number(rotation.value); renderStage(); queueSave(); });
+    caption.addEventListener("input", () => { if (activeMeme()) activeMeme().caption = caption.value; queueSave(); });
+    $("#export-selected").addEventListener("click", () => activeMeme() && exportPng(activeMeme()).catch((error) => { status.textContent = `EXPORT FAILED // ${error.message}`; }));
+    $("#export-all").addEventListener("click", async () => {
+      if (!model.batch) return;
+      try { for (const meme of model.batch.memes) { await exportPng(meme); await new Promise((resolve) => setTimeout(resolve, 180)); } }
+      catch (error) { status.textContent = `EXPORT FAILED // ${error.message}`; }
+    });
+    $("#copy-topic").addEventListener("click", async () => {
+      if (!model.batch) return;
+      await navigator.clipboard.writeText(model.batch.topic);
+      status.textContent = "TOPIC COPIED";
+    });
+    $("#fullscreen").addEventListener("click", async () => {
+      try { await bridgeReady; await rpcRequest("ui/request-display-mode", { mode: "fullscreen" }); } catch {}
+    });
+
+    render();
+  </script>
+</body>
+</html>

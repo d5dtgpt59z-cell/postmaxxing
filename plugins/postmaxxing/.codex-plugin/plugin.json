@@ -1,33 +1,36 @@
 {
   "name": "postmaxxing",
-  "version": "0.1.0",
-  "description": "Turn one topic into five finished, editable meme concepts and original SVG assets.",
+  "version": "0.2.0",
+  "description": "Turn one topic into five actual editable memes in a custom Codex workstation.",
   "author": {
     "name": "Built by Magnus LLC"
   },
   "keywords": [
     "memes",
     "social-content",
-    "svg",
-    "creative-tools"
+    "meme-editor",
+    "creative-tools",
+    "mcp-apps"
   ],
   "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "POSTMAXXING",
     "shortDescription": "One topic in. Five editable memes out.",
-    "longDescription": "POSTMAXXING gives Codex a private, key-free meme workflow that develops five distinct jokes, maps them to original semantic formats, validates the batch, and can render editable SVG assets.",
+    "longDescription": "POSTMAXXING turns one topic into five finished jokes on five actual meme templates, then opens a custom visual workstation inside Codex for direct text editing, template swaps, and PNG export.",
     "developerName": "Built by Magnus LLC",
     "category": "Productivity",
     "capabilities": [
       "Generate five structurally distinct memes",
-      "Render original editable SVG meme cards",
-      "Validate meme batches without an external API",
-      "Research fresh source material on request"
+      "Load current image-backed meme templates",
+      "Scout current brand and niche meme topics",
+      "Edit every text layer in a custom Codex UI",
+      "Swap templates and export PNG files"
     ],
     "defaultPrompt": [
       "Turn this topic into five finished editable memes.",
       "Make five memes about this exact situation.",
-      "Research this trend, then make five sourced memes."
+      "Find fresh meme topics for my brand and niche."
     ],
     "brandColor": "#153B9F",
     "composerIcon": "./assets/icon-192.png",

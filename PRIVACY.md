@@ -1,21 +1,23 @@
 # Privacy
 
-POSTMAXXING is designed as a local-first Codex plugin.
+POSTMAXXING is a Codex plugin with an embedded visual workstation.
 
 ## What the plugin reads
 
-It uses the topic, scenario, brand details, or source material you explicitly provide in the current task. It does not ask for a POSTMAXXING account or API key.
+It uses the topic, scenario, brand details, or source material you explicitly provide in the current task. It doesn't ask for a POSTMAXXING account or API key.
 
 ## What the plugin writes
 
-When you request editable files, it writes a validated JSON batch and original SVG files to the output folder you choose or approve in your workspace.
+The embedded editor keeps its current meme batch in the active MCP server process. PNG exports are created in your browser and downloaded only when you click an export button.
 
 ## Network behavior
 
-The bundled validator and renderer do not make network requests. The skill asks Codex to browse only when you request fresh, current, trending, or sourced material. Any model or browsing data handling is governed by the Codex environment and services you use to run the plugin.
+The MCP server requests Imgflip's public `get_memes` catalog so it can show current template names and image URLs. Your topic and joke text aren't sent to Imgflip by POSTMAXXING. The editor loads the selected template images from `i.imgflip.com`.
+
+The skill asks Codex to browse beyond that template catalog when you request current events, fresh claims, sourced context, a specific trend, or fresh brand-and-niche topic scouting. Topic-inbox items keep their supporting source links visible. Model and browsing data handling remains governed by the Codex environment and services you use.
 
 ## What is not collected by Built by Magnus LLC
 
 This plugin has no POSTMAXXING analytics, account system, telemetry endpoint, billing system, hosted database, or background agent.
 
-Last updated: August 19, 2026.
+Last updated: August 20, 2026.

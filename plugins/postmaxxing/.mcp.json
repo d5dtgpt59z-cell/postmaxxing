@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "postmaxxing_mcp": {
+      "command": "node",
+      "args": [
+        "./mcp/server.bundle.mjs"
+      ],
+      "cwd": "."
+    }
+  }
+}
