@@ -39,7 +39,7 @@ export function sanitizeTemplate(template) {
 export async function fetchTemplates(fetchImpl = fetch) {
   try {
     const response = await fetchImpl("https://api.imgflip.com/get_memes", {
-      headers: { "user-agent": "POSTMAXXING/0.2 (+https://builtbymagnus.com/postmaxxing/)" },
+      headers: { "user-agent": "POSTMAXXING/0.3 (+https://builtbymagnus.com/postmaxxing/)" },
       signal: AbortSignal.timeout(8000),
     });
     if (!response.ok) throw new Error(`Imgflip returned ${response.status}`);

@@ -21,6 +21,15 @@ test("serves the workstation, fresh-topic inbox, and five-meme batch over MCP", 
 
     const resources = await client.listResources();
     assert.equal(resources.resources[0].mimeType, "text/html;profile=mcp-app");
+    assert.match(resources.resources[0].uri, /postmaxxing-workstation-v3\.html$/);
+
+    const widget = await client.readResource({ uri: resources.resources[0].uri });
+    const widgetHtml = widget.contents[0].text;
+    assert.match(widgetHtml, /CURRENT TRENDS IN\. EDITABLE MEMES OUT\./);
+    assert.match(widgetHtml, /SCOUT \+ MEMEIFY/);
+    assert.match(widgetHtml, /Brand \(optional\)/);
+    assert.doesNotMatch(widgetHtml, /ADD YOUR BRAND NAME FIRST/);
+    assert.match(widgetHtml, /choose the strongest current angle/);
 
     const opened = await client.callTool({
       name: "postmaxxing_open",
@@ -66,7 +75,7 @@ test("serves the workstation, fresh-topic inbox, and five-meme batch over MCP", 
     }));
     const loaded = await client.callTool({
       name: "postmaxxing_load_batch",
-      arguments: { sessionId: state.sessionId, topic: "creative software scope creep", memes },
+      arguments: { sessionId: state.sessionId, topic: "creative software release-day chaos", memes },
     });
     assert.equal(loaded.structuredContent.batch.memes.length, 5);
     assert.equal(new Set(loaded.structuredContent.batch.memes.map((meme) => meme.template.id)).size, 5);

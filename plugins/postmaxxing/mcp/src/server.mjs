@@ -22,7 +22,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = existsSync(path.join(__dirname, "public", "widget.html"))
   ? __dirname
   : path.resolve(__dirname, "..");
-const WIDGET_URI = "ui://widget/postmaxxing-workstation-v2.html";
+const WIDGET_URI = "ui://widget/postmaxxing-workstation-v3.html";
 const WIDGET_HTML = readFileSync(path.join(ROOT, "public", "widget.html"), "utf8");
 const sessions = new Map();
 let templateCache = null;
@@ -128,7 +128,7 @@ function workstationResult({ action, sessionId, topic, batch, catalog, brand = "
 
 const server = new McpServer({
   name: "postmaxxing",
-  version: "0.2.0",
+  version: "0.3.0",
 });
 
 registerAppResource(
@@ -149,7 +149,7 @@ registerAppResource(
             resourceDomains: ["https://i.imgflip.com", "data:", "blob:"],
           },
         },
-        "openai/widgetDescription": "A Windows 3.1-inspired meme workstation with five actual template images, editable text layers, template swapping, and PNG export.",
+        "openai/widgetDescription": "A Windows 3.1-inspired Codex meme workstation with current trend scouting, editable text layers, template swapping, and PNG export.",
       },
     }],
   }),
@@ -160,7 +160,7 @@ registerAppTool(
   "postmaxxing_open",
   {
     title: "Open POSTMAXXING",
-    description: "Open the visual POSTMAXXING workstation and return the current popular meme-template catalog. Call this first for every new topic, then use postmaxxing_load_batch with exactly five finished jokes.",
+    description: "Open the visual POSTMAXXING workstation and return the current popular meme-template catalog. Call this before generating from an exact topic or scanning current brand-and-niche opportunities.",
     inputSchema: {
       topic: z.string().trim().max(240).optional().describe("The topic or exact scenario the user wants memeified."),
       brand: z.string().trim().max(160).optional().describe("Optional brand name for niche-aware fresh-topic scouting."),

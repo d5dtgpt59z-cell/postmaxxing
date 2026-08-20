@@ -1,8 +1,8 @@
 interface:
   display_name: "POSTMAXXING"
-  short_description: "One topic in. Five editable memes out."
+  short_description: "Current trends to editable memes in Codex."
   brand_color: "#153B9F"
-  default_prompt: "Use $postmaxxing to turn this topic into five finished editable memes."
+  default_prompt: "Use $postmaxxing to scan current trends in my niche and open the strongest angle as editable memes."
 
 policy:
   allow_implicit_invocation: true

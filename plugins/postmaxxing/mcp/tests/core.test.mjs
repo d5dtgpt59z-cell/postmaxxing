@@ -18,7 +18,7 @@ const drafts = FALLBACK_TEMPLATES.slice(0, 5).map((template, index) => ({
 }));
 
 test("hydrates exactly five distinct image-backed memes", () => {
-  const batch = hydrateBatch("scope creep", drafts, FALLBACK_TEMPLATES, "test-session");
+  const batch = hydrateBatch("group chats planning dinner", drafts, FALLBACK_TEMPLATES, "test-session");
   assert.equal(batch.memes.length, 5);
   assert.equal(new Set(batch.memes.map((meme) => meme.template.id)).size, 5);
   assert.match(batch.memes[0].template.url, /^https:\/\/i\.imgflip\.com\//);
@@ -29,7 +29,7 @@ test("rejects repeated templates and incomplete mechanisms", () => {
   const invalid = structuredClone(drafts);
   invalid[1].templateId = invalid[0].templateId;
   invalid[1].mechanism = invalid[0].mechanism;
-  const errors = validateDraft("scope creep", invalid);
+  const errors = validateDraft("group chats planning dinner", invalid);
   assert.ok(errors.some((error) => error.includes("five different templates")));
   assert.ok(errors.some((error) => error.includes("five different comedy mechanisms")));
 });

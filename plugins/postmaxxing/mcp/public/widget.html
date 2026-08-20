@@ -195,18 +195,18 @@
     <main class="empty" id="empty-state">
       <div class="empty-panel">
         <h1 class="wordmark">Postmaxxing</h1>
-        <p class="tagline">ONE TOPIC IN. FIVE FINISHED EDITABLE MEMES OUT.</p>
+        <p class="tagline">CURRENT TRENDS IN. EDITABLE MEMES OUT.</p>
         <label class="topic-label" for="topic">WHAT ARE WE MEMEIFYING?</label>
         <div class="topic-row">
-          <input id="topic" autocomplete="off" placeholder="e.g. scope creep on a two-day website fix">
-          <button class="bevel primary" id="make-memes">MAKE 5 MEMES</button>
+          <input id="topic" autocomplete="off" placeholder="e.g. group chats planning dinner">
+          <button class="bevel primary" id="make-memes">MAKE MEMES</button>
         </div>
         <div class="scout-row">
-          <input id="brand" autocomplete="organization" placeholder="Brand">
+          <input id="brand" autocomplete="organization" placeholder="Brand (optional)">
           <input id="niche" autocomplete="off" placeholder="Niche or audience">
-          <button class="bevel" id="scout-niche">SCOUT MY NICHE</button>
+          <button class="bevel" id="scout-niche">SCOUT + MEMEIFY</button>
         </div>
-        <p class="notice">POSTMAXXING uses current image-backed meme templates. Codex can also scout fresh, source-backed topics for your brand and niche before it makes the five memes.</p>
+        <p class="notice">YOUR UNSUPERVISED MARKETING DEPARTMENT NOW HAS A COURT-APPOINTED EDGELORD REDDITOR. SCAN CURRENT, SOURCE-BACKED TRENDS NOW OR PUT IT ON A CODEX SCHEDULE. WITH CHATGPT NOTIFICATIONS ENABLED, YOUR PHONE CAN PING WHEN THE EDITABLE DAMAGE IS READY.</p>
         <section class="topic-inbox" id="topic-inbox" hidden>
           <h2 id="topic-inbox-title">FRESH TOPIC INBOX</h2>
           <p id="topic-inbox-subtitle"></p>
@@ -271,7 +271,7 @@
     </main>
 
     <footer class="statusbar">
-      <span class="status-cell" id="status">HERMES READY // WAITING FOR TOPIC</span>
+      <span class="status-cell" id="status">POSTMAXXING READY // WAITING FOR TOPIC</span>
       <span class="status-cell" id="template-status">TEMPLATES: --</span>
     </footer>
   </section>
@@ -313,7 +313,7 @@
     async function initializeBridge() {
       try {
         await rpcRequest("ui/initialize", {
-          appInfo: { name: "postmaxxing-workstation", version: "0.2.0" },
+          appInfo: { name: "postmaxxing-workstation", version: "0.3.0" },
           appCapabilities: {},
           protocolVersion: "2026-01-26",
         });
@@ -379,7 +379,7 @@
           ? `FRESH TOPIC INBOX READY // ${model.brand.toUpperCase()} // ${model.topicIdeas.length} OPPORTUNITIES`
           : model.sessionId
           ? "LIVE TEMPLATE CATALOG READY // ENTER TOPIC OR SCOUT NICHE"
-          : "HERMES READY // WAITING FOR TOPIC";
+          : "POSTMAXXING READY // WAITING FOR TOPIC";
         return;
       }
       emptyState.hidden = true;
@@ -387,7 +387,7 @@
       renderTray();
       renderStage();
       renderControls();
-      status.textContent = `HERMES VAULT MEMEIFIED // ${model.batch.topic.toUpperCase()} // 5 MEMES`;
+      status.textContent = `POSTMAXXING READY // ${model.batch.topic.toUpperCase()} // 5 EDITABLE MEMES`;
     }
 
     function renderTopicInbox() {
@@ -551,12 +551,17 @@
     function scoutNiche() {
       const brand = brandInput.value.trim();
       const niche = nicheInput.value.trim();
-      if (!brand) { brandInput.focus(); status.textContent = "ADD YOUR BRAND NAME FIRST"; return; }
-      if (!niche) { nicheInput.focus(); status.textContent = "ADD YOUR NICHE OR AUDIENCE FIRST"; return; }
-      status.textContent = `SCOUTING CURRENT TOPICS // ${brand.toUpperCase()} // ${niche.toUpperCase()}`;
+      if (!brand && !niche) { nicheInput.focus(); status.textContent = "ADD A BRAND OR NICHE FIRST"; return; }
+      const target = brand && niche
+        ? `${brand} in the ${niche} niche`
+        : brand
+        ? `the brand ${brand}`
+        : `the ${niche} niche`;
+      const statusTarget = [brand, niche].filter(Boolean).join(" // ").toUpperCase();
+      status.textContent = `SCOUTING + MEMEIFYING // ${statusTarget}`;
       rpcNotify("ui/message", {
         role: "user",
-        content: [{ type: "text", text: `Use POSTMAXXING to find current, fresh meme topic opportunities for ${brand}, in the ${niche} niche. Browse current source records, open a new POSTMAXXING session for this brand and niche, then load 5–8 source-backed opportunities into the fresh topic inbox. Don't make the memes until I choose a topic.` }],
+        content: [{ type: "text", text: `Use POSTMAXXING to scan current, source-backed conversations for ${target}. Identify 5–8 timely opportunities, choose the strongest current angle, then automatically make the finished editable meme batch with current image-backed templates and open the workstation. Cite the supporting source for the selected angle.` }],
       });
     }
 

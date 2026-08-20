@@ -6,6 +6,8 @@ Small, testable contributions are welcome after the repository is published.
 
 Every normal generation returns exactly five finished image-backed memes. The five results must use different templates and different comedy mechanisms. Avoid turning the plugin into a ranking tournament, a giant draft list, or a hidden subscription service.
 
+Fresh-topic scouting may surface several sourced opportunities. Unless the user expressly asks for ideas only, a scheduled scout selects the strongest current angle and completes the normal editable batch workflow.
+
 ## Before submitting a change
 
 1. Install the MCP development dependencies.

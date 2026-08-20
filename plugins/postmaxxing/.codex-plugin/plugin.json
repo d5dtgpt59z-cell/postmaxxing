@@ -1,7 +1,7 @@
 {
   "name": "postmaxxing",
-  "version": "0.2.0",
-  "description": "Turn one topic into five actual editable memes in a custom Codex workstation.",
+  "version": "0.3.0",
+  "description": "Scan current niche trends and turn them into editable memes inside Codex.",
   "author": {
     "name": "Built by Magnus LLC"
   },
@@ -16,21 +16,22 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "POSTMAXXING",
-    "shortDescription": "One topic in. Five editable memes out.",
-    "longDescription": "POSTMAXXING turns one topic into five finished jokes on five actual meme templates, then opens a custom visual workstation inside Codex for direct text editing, template swaps, and PNG export.",
+    "shortDescription": "Suspiciously effective meme marketing for Codex.",
+    "longDescription": "POSTMAXXING scans current, source-backed trends for your brand or niche, automatically turns the strongest openings into finished editable memes, and opens them in a custom Codex workstation. Run it now or on a Codex schedule; ChatGPT can notify your phone when scheduled work is ready.",
     "developerName": "Built by Magnus LLC",
     "category": "Productivity",
     "capabilities": [
-      "Generate five structurally distinct memes",
-      "Load current image-backed meme templates",
-      "Scout current brand and niche meme topics",
+      "Scan current source-backed brand or niche trends",
+      "Run the scout on a Codex schedule",
+      "Generate finished editable memes automatically",
       "Edit every text layer in a custom Codex UI",
+      "Surface scheduled-run alerts through ChatGPT notifications",
       "Swap templates and export PNG files"
     ],
     "defaultPrompt": [
-      "Turn this topic into five finished editable memes.",
-      "Make five memes about this exact situation.",
-      "Find fresh meme topics for my brand and niche."
+      "Scan current trends in my niche and make editable memes.",
+      "Put POSTMAXXING on a weekday schedule and notify me when the memes are ready.",
+      "Turn this exact situation into finished editable memes."
     ],
     "brandColor": "#153B9F",
     "composerIcon": "./assets/icon-192.png",

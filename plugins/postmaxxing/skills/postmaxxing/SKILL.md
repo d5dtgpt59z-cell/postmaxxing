@@ -1,11 +1,13 @@
 ---
 name: postmaxxing
-description: Turn any topic or exact scenario into five finished, image-backed, editable memes in the POSTMAXXING workstation. Use for POSTMAXXING requests, meme batches, memeifying a topic, current meme-format scans, or funny social meme concepts; do not use for meme-history explanations or unrelated image editing.
+description: Scan current source-backed conversations for a brand or niche, turn the strongest angle or any exact topic into finished editable memes, and open them in the POSTMAXXING Codex workstation. Use for POSTMAXXING, meme batches, scheduled meme scouting, an unsupervised marketing department, a court-appointed edgelord redditor, or funny social concepts; skip meme-history explanations and unrelated image editing.
 ---
 
 # POSTMAXXING
 
-Deliver one promise: **one topic in, five finished editable memes out**.
+Deliver one outcome: **current attention in, finished editable meme output out**.
+
+The user-facing promise is the full loop: scan what matters now, surface the opportunity, build the meme batch automatically, and keep every layer editable. Exactly five remains the internal batch and quality contract rather than the marketing headline.
 
 ## Required visual workflow
 
@@ -64,21 +66,23 @@ The template catalog is refreshed from Imgflip's popular-template feed. When the
 
 ## Fresh topic scout
 
-When the user asks for current meme topics, niche ideas, brand-relevant opportunities, a Jester-style scout, or ideas to be sent on a cadence:
+When the user asks for current meme topics, niche ideas, brand-relevant opportunities, an unsupervised marketing department, a court-appointed edgelord redditor, or work on a cadence:
 
-1. Identify the brand and niche from the current request or conversation. Ask only when either is genuinely missing.
-2. Call `postmaxxing_open` with the brand and niche before scouting.
-3. Browse current source records relevant to that niche. Prefer recent events, conversations, releases, seasonal moments, recurring customer behavior, and live cultural tension with a recognizable meme angle.
+1. Identify the usable brand context and niche from the current request or conversation. A clear niche is enough to scout; don't invent or require a brand name when none was supplied. Ask only when the available context is too vague to search responsibly.
+2. Call `postmaxxing_open` with the available brand and niche context before scouting.
+3. Browse current source records relevant to that niche. When the request is about what people are talking about, prioritize recent discussion and conversation records. Otherwise consider recent events, releases, seasonal moments, recurring customer behavior, and live cultural tension with a recognizable meme angle.
 4. Reject generic evergreen content prompts, SEO headlines, unsupported “trends,” and topics with no timely reason to exist.
 5. Create 5–8 distinct opportunities. Each needs:
    - a short title
    - the exact memeable observation or scenario
    - a plain-language reason it matters now
    - one direct supporting source title, URL, and date when available
-6. Call `postmaxxing_load_topics` to open the source-backed fresh-topic inbox.
-7. Don't make the five memes yet unless the user also asked for generation. Let them choose an inbox item, then run the normal five-meme workflow on that exact angle.
+6. If the user expressly asks for ideas only, call `postmaxxing_load_topics` to open the source-backed fresh-topic inbox and stop there.
+7. Otherwise choose the strongest current opening, run the normal five-meme workflow on that exact angle, and open the editable workstation. Keep the selected opportunity's source visible in the handoff.
 
-If the user asks to receive fresh topics repeatedly and Codex automation tools are available, create the requested schedule around this same scout workflow. Don't claim recurring delivery until the automation is actually created. A scheduled run still needs current sources and the POSTMAXXING topic inbox; it can't recycle an old static list.
+If the user asks to receive this work repeatedly and Codex automation tools are available, create the requested schedule around the full scan → strongest current opening → editable batch workflow. Resolve the exact run time and timezone before creation; ask only when the request, current context, and automation defaults leave them unclear. Preserve scout-only delivery only when the user expressly asks for ideas without generation. Don't claim recurring delivery until the automation is actually created, and never recycle an old static list.
+
+Codex owns the schedule. ChatGPT owns notification delivery through the user's configured channels. Verify a phone-capable ChatGPT notification channel before promising a phone alert; otherwise say delivery depends on the user's notification settings. POSTMAXXING itself never claims it paired with a phone or sent a push notification.
 
 ## Editing and export
 
@@ -96,7 +100,7 @@ Widget edits stay in the active POSTMAXXING session through `postmaxxing_save_ba
 
 ## Headless fallback
 
-If the MCP tools or UI resource are unavailable, return exactly five complete memes inline and say the visual workstation couldn't open in this Codex surface. Keep the same five-template and five-mechanism contract. Don't fall back to generic graphic cards while claiming they're actual meme templates.
+If the MCP tools or UI resource are unavailable, return exactly five complete memes inline and say the visual workstation couldn't open in this Codex surface. Keep the same five-template and five-mechanism contract. For a scheduled run, report that editable delivery is incomplete instead of sending a ready alert. Don't fall back to generic graphic cards while claiming they're actual meme templates.
 
 ## Boundaries
 
